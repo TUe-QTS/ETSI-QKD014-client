@@ -22,8 +22,7 @@ sudo apt install libsodium-dev
 brew install libsodium
 ```
 
-Cargo does not look for libraries in the Homebrew folder, so set `LIBRARY_PATH` before you build or
-install (otherwise linking fails with `ld: library 'sodium' not found`):
+Cargo does not look for libraries in the Homebrew folder, so set `LIBRARY_PATH` before you build or install:
 
 ```bash
 export LIBRARY_PATH="$(brew --prefix)/lib"
@@ -35,18 +34,6 @@ export LIBRARY_PATH="$(brew --prefix)/lib"
 2. Copy `libsodium\x64\Release\v143\dynamic\libsodium.dll` into `C:\Windows\System32\`.
 3. Copy  `libsodium\x64\Release\v143\dynamic\libsodium.lib` into `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.42.34433\lib\x64` and rename it to `sodium.lib`.
 
-## Certificates and keys
-
-The client authenticates with a client certificate and private key (mutual TLS), and verifies the
-server with a server CA certificate, all in PEM format. The private key must be in PKCS#8 format
-(`-----BEGIN PRIVATE KEY-----`). A key in PKCS#1 format (`-----BEGIN RSA PRIVATE KEY-----`, which
-for example `openssl genrsa` produces with OpenSSL 1.x) is rejected with `Error parsing ...`.
-Convert it with:
-
-```bash
-openssl pkcs8 -topk8 -nocrypt -in client-1.key -out client-1-pkcs8.key
-```
-
 ## Command-line program
 
 ### Installation
@@ -57,6 +44,8 @@ cargo install --path .
 ```
 
 ### Usage
+
+The client certificate and private key must be in PKCS#8 format.
 
 Retrieving KME status:
 
